@@ -1,4 +1,6 @@
-﻿namespace Assigments_Route_OOP
+﻿using System.Globalization;
+
+namespace Assigments_Route_OOP
 {
     internal class Program
     {
@@ -17,6 +19,15 @@
 
             //B) The reference is copied not a new copy of the object is created
             #endregion
+
+            #region Part 01 Question 02
+
+            // A) 1_ Public fields , 2_ No data validation , 3_ Lack of data protection ;
+
+            // B) Private fields protect data from direct access, while public properties allow controlled access, data validation, and modification using get and set.
+            #endregion
+
+
         }
     }
 }
