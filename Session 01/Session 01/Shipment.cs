@@ -4,14 +4,16 @@ using System.Text;
 
 namespace Assigments_Route_OOP.Session_01
 {
-    internal struct Shipment
+    internal class Shipment
     {
         private string trackingCode;
         private string description;
-        private double weight;
+        private decimal weight;
         private decimal deliveryFee;
 
         public DeliveryAddress Destination { get; set; }
+
+
 
         public string TrackingCode
         {
@@ -34,7 +36,7 @@ namespace Assigments_Route_OOP.Session_01
             }
         }
 
-        public double Weight
+        public decimal Weight
         {
             get { return weight; }
             set
@@ -53,14 +55,14 @@ namespace Assigments_Route_OOP.Session_01
             }
         }
 
-        public decimal EstimatedCost
+        virtual public decimal EstimatedCost
         {
-            get { return DeliveryFee + ((decimal)Weight * 5); }
+            get { return DeliveryFee + (Weight * 5); }
         }
 
         public Shipment(string trackingCode) 
             : this(
-                  trackingCode, "UNKOWN" , 1, 50 ,
+                  trackingCode, "UNKNOWN" , 1, 50 ,
                   new DeliveryAddress ("main city", "main street", 1)
                   )
         {
@@ -68,7 +70,7 @@ namespace Assigments_Route_OOP.Session_01
         }
 
         public Shipment(
-            string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+            string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
             TrackingCode = trackingCode;
             Description = description;
@@ -77,5 +79,22 @@ namespace Assigments_Route_OOP.Session_01
             Destination = destination;
         }
 
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+        }
     }
 }

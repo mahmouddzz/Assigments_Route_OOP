@@ -4,68 +4,99 @@ using System.Text;
 
 namespace Assigments_Route_OOP.Session_01
 {
-    internal struct DeliveryCenter  // Next assignment change to class
+    internal class DeliveryCenter  // change to class
     {
-        
-            private Shipment[] shipments;
+        private int shipmentCount;
 
-            public DeliveryCenter()
-            {
-                shipments = new Shipment[10];
-            }
+        private Shipment[] shipments;
 
-            // Integer Indexer
-            public Shipment this[int index]
+        public string CenterName { get; set; }
+
+        public DeliveryCenter(string centername)
+        {
+            CenterName = centername;
+            shipments = new Shipment[20];
+            shipmentCount = 0;
+
+        }
+
+        // Integer Indexer
+        public Shipment this[int index]
+        {
+            get
             {
-                get
+                if (index >= 0 && index < shipmentCount)
                 {
-                    if (index >= 0 && index < shipments.Length)
-                    {
-                        return shipments[index];
-                    }
-
-                    return default;
+                    return shipments[index];
                 }
-                set
-                {
-                    if (index >= 0 && index < shipments.Length)
-                    {
-                        shipments[index] = value;
-                    }
-                }
+
+                return null;
             }
-
-            
-            public Shipment this[string trackingCode]
+            set
             {
-                get
+                if (index >= 0 && index < shipmentCount)
                 {
-                    foreach (Shipment shipment in shipments)
-                    {
-                        if (shipment.TrackingCode == trackingCode)
-                        {
-                            return shipment;
-                        }
-                    }
-
-                    return default;
+                    shipments[index] = value;
                 }
             }
+        }
 
-            // AddShipment Method
-            public bool AddShipment(Shipment shipment)
+
+        public Shipment this[string trackingCode]
+        {
+            get
             {
-                for (int i = 0; i < shipments.Length; i++)
+                for (int i = 0; i < shipmentCount; i++)
                 {
-                    if (string.IsNullOrEmpty(shipments[i].TrackingCode))
-                    {
-                        shipments[i] = shipment;
-                        return true;
-                    }
+                    if (shipments[i].TrackingCode == trackingCode)
+                        return shipments[i];
                 }
 
+                return null;
+            }
+        }
+
+        // AddShipment Method
+        public bool AddShipment(Shipment shipment)
+        {
+            if (shipment == null || shipmentCount >= shipments.Length)
                 return false;
+
+            shipments[shipmentCount] = shipment;
+            shipmentCount++;
+
+            return true;
+        }
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < shipmentCount; i++)
+            {
+                if (shipments[i].TrackingCode == trackingCode)
+                {
+                    for (int j = i; j < shipmentCount - 1; j++)
+                    {
+                        shipments[j] = shipments[j + 1];
+                    }
+
+                    shipments[shipmentCount - 1] = null;
+                    shipmentCount--;
+
+                    return true;
+                }
             }
-        
+
+            return false;
+        }
+
+        public void PrintAllShipments()
+        {
+            for (int i = 0; i < shipmentCount; i++)
+            {
+                shipments[i].PrintShipment();
+
+                Console.WriteLine("--------------------");
+            }
+        }
+
     }
 }
